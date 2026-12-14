@@ -463,7 +463,8 @@ NextInner:
 
     '登录主模块加载器
     Public McLoginLoader As New LoaderTask(Of McLoginData, McLoginResult)("登录", AddressOf McLoginStart, AddressOf McLoginInput, ThreadPriority.BelowNormal) With
-        {.ReloadTimeout = 1, .ProgressWeight = 15, .Block = False}
+        {.ReloadTimeout = 1, .ProgressWeight = 15, .Block = False,
+         .OnStateChanged = Sub(Loader) If Loader.State = LoadState.Finished Then FrmLaunchRight.RefreshReplaceArguments()}
     Public Function McLoginInput() As McLoginData
         'MCP 等调用方可以为单次启动强制指定登录方式，不改变启动器的全局登录设置
         If CurrentLaunchOptions IsNot Nothing AndAlso CurrentLaunchOptions.LoginOverride IsNot Nothing Then

@@ -452,7 +452,7 @@ Public Class ResourceProject
     ''' <summary>
     ''' 将当前工程信息实例化为控件。
     ''' </summary>
-    Public Function ToResourceItem(ShowMcVersionDesc As Boolean, ShowLoaderDesc As Boolean) As MyVirtualizingElement(Of MyResourceItem)
+    Public Function ToResourceItem(ShowMcVersionDesc As Boolean, ShowLoaderDesc As Boolean, Optional ProjectModLoaders As ModLoaders? = Nothing) As MyVirtualizingElement(Of MyResourceItem)
         '获取版本描述
         Dim GameVersionDescription As String
         If Drops Is Nothing OrElse Not Drops.Any() Then
@@ -501,7 +501,7 @@ Public Class ResourceProject
         End If
         '获取 Mod 加载器描述
         Dim ModLoaderDescriptionFull As String, ModLoaderDescriptionPart As String
-        Dim ModLoadersForDesc = ModLoaders.Flags().ToList()
+        Dim ModLoadersForDesc = If(ProjectModLoaders, ModLoaders).Flags().ToList()
         Select Case ModLoadersForDesc.Count
             Case 0
                 If ModLoadersForDesc.IsSingle Then

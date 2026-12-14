@@ -313,6 +313,9 @@ Public Module ModLoader
             '获取输入
             Try
                 Input = StartGetInput(Input)
+            Catch ex As Exception When ex.IsCanceled '在获取输入时触发了取消
+                Logger.Trace(ex, $"获取加载输入时取消（{Name}）")
+                Return False
             Catch ex As Exception
                 Logger.Error(ex, $"加载输入获取失败（{Name}）", LogBehavior.Toast)
                 [Error] = ex

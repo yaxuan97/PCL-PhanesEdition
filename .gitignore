@@ -345,3 +345,6 @@ MaskFiles/
 
 # ori-build
 original-publish/
+
+# 发布说明（仅用于填写 GitHub Release，不纳入版本控制）
+/RELEASE_NOTES.md
